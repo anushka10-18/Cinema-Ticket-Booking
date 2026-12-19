@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook - Movie Ticket Booking System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <span>CineBook</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-page="movies">
+                    <i class="fas fa-ticket-alt"></i> Movies
+                </li>
+                <li class="nav-item" data-page="bookings">
+                    <i class="fas fa-history"></i> My Bookings
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Movies Page -->
+        <div id="movies-page" class="page active">
+            <div class="page-header">
+                <h1><i class="fas fa-film"></i> Now Showing</h1>
+                <p>Book your favourite movies at best prices</p>
+            </div>
+            <div id="movies-container" class="movies-grid">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Loading movies...
+                </div>
+            </div>
+        </div>
+
+        <!-- Bookings Page -->
+        <div id="bookings-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-history"></i> My Bookings</h1>
+                <p>View your booking history</p>
+            </div>
+            <div class="booking-search">
+                <input type="email" id="email-search" placeholder="Enter your email to view bookings">
+                <button id="search-bookings" class="btn-primary">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+            <div id="bookings-container" class="bookings-list">
+                <!-- Bookings will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Seat Selection Modal -->
+    <div id="seat-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-chair"></i> Select Seats</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div id="modal-body" class="modal-body">
+                <!-- Seat layout will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Form Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-credit-card"></i> Complete Booking</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="customer-name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="customer-email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" id="customer-phone" required placeholder="Enter 10-digit mobile number">
+                    </div>
+                    <div class="booking-summary">
+                        <h3>Booking Summary</h3>
+                        <p><strong>Movie:</strong> <span id="summary-movie"></span></p>
+                        <p><strong>Theatre:</strong> <span id="summary-theatre"></span></p>
+                        <p><strong>Date & Time:</strong> <span id="summary-datetime"></span></p>
+                        <p><strong>Selected Seats:</strong> <span id="summary-seats"></span></p>
+                        <p><strong>Total Amount:</strong> <span id="summary-total"></span></p>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block">
+                        <i class="fas fa-check-circle"></i> Confirm Booking
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
